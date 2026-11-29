@@ -20,10 +20,11 @@
 
 ### Test Scope and Integrity
 
-- **Test observable outcomes, not implementation**: derive expected results from requirements, examples, or contracts, not by repeating production logic. An equivalent refactor must not break the test.
+- **Test observable outcomes, not implementation**: derive concrete input and expected output examples from requirements or contracts, including relevant boundaries and failures. Do not compute expectations with production helpers or repeat the production algorithm. An equivalent refactor must not break the test.
+- **Choose the boundary for the risk**: test through a stable public interface; use an integration test when the interaction between components is what needs proof. Use real collaborators when fast and deterministic, and doubles for external or nondeterministic boundaries as appropriate.
 - **Use doubles at boundaries**: avoid asserting private collaboration or call order unless an interaction is itself required behaviour. Do not mock the behaviour being tested.
 - **Test code is production code**: Clean Code, naming, functions, and comments rules apply equally to test files.
-- **No magic values in tests**: use named constants or descriptive builder parameters — `userId: KNOWN_ACTIVE_USER_ID` instead of bare `42`.
+- **Make values clear**: use explicit example inputs and expected outputs when their meaning is clear; name values when that explains a non-obvious constraint or removes ambiguity.
 
 ## When Writing
 
@@ -49,6 +50,6 @@ Flag any test that:
 - Relies on uncontrolled time, external I/O, network, randomness, or environment variables
 - Has no assertion (silent pass)
 - Has test code that violates naming, functions, or comments rules
-- Contains bare magic literals with no explanation
+- Contains values whose significance is unclear
 
 Cite: `[TEST QUALITY] <test file>:<test name or line> — <rule violated and concrete improvement>`

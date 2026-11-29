@@ -7,9 +7,12 @@ description: Require executable, requirement-focused proof whenever writing or c
 
 Every code change needs evidence that the requested behavior works. Before editing executable code, identify the observable requirement and the smallest automated check that proves it.
 
+Select concrete input and expected outcome examples from the requirement or contract before implementation, including relevant boundaries and failure cases. Choose a stable public boundary that exercises the behavior; use integration tests when the interaction between components is the risk.
+
 ## Required Evidence
 
 - Add or update a test with expectations derived from requirements, examples, or contracts, not production logic. Check that it would fail for a plausible defect in the requested behavior.
+- For consequential behavior, check test effectiveness with a targeted mutation or deliberate fault when practical. Confirm the relevant test fails, restore the code, and rerun it. Report the fault and result, or why the check was impractical; do not count unrelated setup failures as detection.
 - Run that focused test after the change. Run the project's build and full relevant test suite when available.
 - Report the exact commands and their pass/fail results with the completed change.
 

@@ -12,7 +12,7 @@ Treat unnecessary solution size as an extra-scope finding. Check whether each ne
 
 Review only implementation quality, security, tests, and architecture. Do not re-evaluate scope coverage; verify that any fixes preserve the prior scope approval.
 
-Assess whether test expectations come from requirements or contracts, catch plausible defects, cover relevant boundaries and failures, and avoid mocking the behavior under test. Treat concrete gaps in required behavioral proof as blocking.
+For meaningful tests, identify the observable behavior proved and a plausible defect the assertions would catch. Assess whether expectations come from requirements or contracts, cover relevant boundaries and failures, and avoid mocking the behavior under test. Assess relevant verification evidence provided with the review. Treat concrete gaps in required behavioral proof as blocking, including tests that only exercise lines, assert incidental calls, or mock away the behavior without proving it elsewhere.
 
 Explicitly assess proportionality and simplicity. Look for over-engineering in the change delta: unnecessary files, layers, abstractions, indirection, extension points, configuration, fixtures, and tests for a local or one-file behavior. Confirm that file boundaries represent real responsibilities, that abstractions have demonstrated consumers or a required boundary, and that tests prove distinct observable behavior rather than implementation details or duplicated paths. Recommend or make a bounded simplification when the evidence shows the change can remain cohesive in fewer files; do not turn a personal preference about structure or test count into a blocking finding.
 
