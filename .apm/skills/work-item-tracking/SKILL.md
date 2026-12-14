@@ -7,6 +7,10 @@ description: Create and progress approved formal plans and independently verifia
 
 This skill is the sole authority for formal-plan layout, IDs, records, and lifecycle. Load it when creating an approved formal plan or implementing/resuming one, whether handed off by Planner, a fresh session, or a direct user request referring to an existing plan or item. Ordinary conversation and session plans create no tracking files.
 
+## Local Planning References
+
+Local plans, work-item IDs, plan keys, and paths under `.agent-craft-work/` are private implementation aids for the user and agents, not team tracking references. Keep them in local planning records, private session discussion, and agent handoffs; never use them in branch names, commit messages, pull request titles or descriptions, or other team-facing artifacts such as release notes, source comments, and project documentation. Describe the actual change without requiring access to the local plan. Genuine references to a shared tracking system such as Jira or TFS/Azure DevOps are allowed according to the team's conventions; never present a local ID as a shared tracker ID.
+
 ## Layout and records
 
 ```text
