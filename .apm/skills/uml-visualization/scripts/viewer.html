@@ -10,15 +10,15 @@
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,sans-serif} .shell{max-width:1600px;margin:auto;padding:32px clamp(16px,4vw,56px) 64px}
 header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:28px} .eyebrow{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase} h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;margin:4px 0} h2{font-size:16px;letter-spacing:-.01em;margin:0} p{margin:4px 0} .hint{color:var(--muted)}
 button,input{font:inherit} button{color:inherit;cursor:pointer} button:focus-visible,input:focus-visible,svg g:focus-visible{outline:3px solid var(--accent);outline-offset:2px} .theme{white-space:nowrap;padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow)}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden} .panel-head{padding:20px 22px;border-bottom:1px solid var(--border)} .panel-head p{font-size:12px} .canvas{overflow-x:auto;background:var(--surface-alt);padding:16px} svg{display:block;min-width:740px} svg line{stroke:var(--line)} svg marker path{fill:var(--line)} svg g{cursor:pointer} svg g rect{fill:var(--surface);stroke:var(--border);stroke-width:2} svg g.active rect{fill:var(--accent-soft);stroke:var(--accent)} svg g:hover rect{stroke:var(--accent)} svg g text{fill:var(--text)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden} .panel-head{padding:20px 22px;border-bottom:1px solid var(--border)} .panel-head p{font-size:12px} .canvas{overflow-x:auto;background:var(--surface-alt);padding:16px} svg{display:block;min-width:740px} svg line{stroke:var(--line)} svg line.flagged{stroke:#d35a47;stroke-width:3} svg marker path{fill:var(--line)} svg g{cursor:pointer} svg g rect{fill:var(--surface);stroke:var(--border);stroke-width:2} svg g.active rect{fill:var(--accent-soft);stroke:var(--accent)} svg g:hover rect{stroke:var(--accent)} svg g text{fill:var(--text)}
 main{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,1fr);gap:20px;margin-top:20px} .content{padding:16px 22px 22px} .search-label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:7px} input{width:100%;padding:10px 12px;color:var(--text);background:var(--surface-alt);border:1px solid var(--border);border-radius:9px} #modules{max-height:540px;overflow:auto;margin-top:14px} h3{color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 6px;overflow-wrap:anywhere} #modules h3:first-child{margin-top:0} #modules button,#details button{display:block;text-align:left;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;overflow-wrap:anywhere} #modules button:hover,#details button:hover,#modules button.selected{background:var(--accent-soft);color:var(--accent)} #modules button.selected{font-weight:650} #details ul{padding:0;list-style:none;margin:0} #details li{overflow-wrap:anywhere} #selection{overflow-wrap:anywhere} .empty{color:var(--muted);font-size:13px;padding:8px 10px}
 @media(max-width:700px){.shell{padding-top:20px}header{align-items:center}main{grid-template-columns:1fr}.panel-head{padding:16px}.content{padding:16px}}
 </style>
 <div class="shell">
 <header><div><span class="eyebrow">Architecture explorer</span><h1>Module dependencies</h1><p class="hint" id="summary">Explore static relationships in your codebase.</p></div><button class="theme" id="theme" type="button">Toggle theme</button></header>
-<section class="panel"><div class="panel-head"><h2>Dependency map</h2><p class="hint">Select a module to explore its immediate connections. Arrows point from importer to importee.</p></div><div class="canvas"><svg id="diagram" role="img" aria-label="Selected module dependencies" width="100%" height="240"></svg><p class="empty" id="diagram-empty">Select a module below to see its connections.</p></div></section>
-<main><section class="panel"><div class="panel-head"><h2>Components &amp; modules</h2><p class="hint">Browse the source tree or filter by path.</p></div><div class="content"><label class="search-label" for="filter">Filter modules</label><input id="filter" type="search" placeholder="Search paths…"><div id="modules"></div></div></section><section class="panel"><div class="panel-head"><h2 id="selection">Select a module</h2><p class="hint">Direct imports and importers</p></div><div class="content" id="details"><p class="empty">Choose a module to inspect its dependencies.</p></div></section></main>
-<section class="panel" style="margin-top:20px"><div class="panel-head"><h2>Unresolved imports &amp; scan warnings</h2><p class="hint">Includes external libraries; unresolved imports are not shown as edges.</p></div><div class="content" id="diagnostics"></div></section>
+<section class="panel"><div class="panel-head"><h2>Dependency map</h2><p class="hint">Select a module to explore its immediate connections. Arrows point from source to target.</p></div><div class="canvas"><svg id="diagram" role="img" aria-label="Selected module dependencies" width="100%" height="240"></svg><p class="empty" id="diagram-empty">Select a module below to see its connections.</p></div></section>
+<main><section class="panel"><div class="panel-head"><h2>Components &amp; modules</h2><p class="hint">Browse the source tree or filter by path.</p></div><div class="content"><label class="search-label" for="filter">Filter modules</label><input id="filter" type="search" placeholder="Search paths…"><div id="modules"></div></div></section><section class="panel"><div class="panel-head"><h2 id="selection">Select a module</h2><p class="hint">Direct dependencies and dependents</p></div><div class="content" id="details"><p class="empty">Choose a module to inspect its dependencies.</p></div></section></main>
+<section class="panel" style="margin-top:20px"><div class="panel-head"><h2>Dependency diagnostics</h2></div><div class="content" id="diagnostics"></div></section>
 </div>
 <script>
 const graph = /* GRAPH_DATA */;
@@ -36,8 +36,8 @@ for (const warning of graph.warnings || []) {
 for (const [source, specifier] of graph.unresolved || []) {
   const line = document.createElement('p'); line.textContent = `${source} → ${specifier}`; diagnostics.append(line);
 }
-if (!diagnostics.children.length) diagnostics.textContent = 'No unresolved imports or warnings.';
-document.getElementById('summary').textContent = `${graph.nodes.length} modules · ${graph.edges.length} dependencies · static imports only`;
+if (!diagnostics.children.length) diagnostics.textContent = 'No dependency diagnostics.';
+document.getElementById('summary').textContent = `${graph.nodes.length} modules · ${graph.edges.length} dependencies · ${graph.source || 'static imports only'}`;
 function updateThemeButton() {
   const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
   theme.textContent = dark ? '☀ Light mode' : '☾ Dark mode';
@@ -60,16 +60,17 @@ function drawDiagram() {
   diagram.replaceChildren();
   empty.hidden = Boolean(selected);
   if (!selected) return;
-  const incoming = graph.edges.filter(edge => edge[1] === selected).map(edge => edge[0]);
-  const outgoing = graph.edges.filter(edge => edge[0] === selected).map(edge => edge[1]);
+  const incoming = graph.edges.filter(edge => edge[1] === selected);
+  const outgoing = graph.edges.filter(edge => edge[0] === selected);
   const rows = Math.max(incoming.length, outgoing.length, 1);
   diagram.setAttribute('height', rows * 46 + 50);
   diagram.setAttribute('viewBox', `0 0 1200 ${rows * 46 + 50}`);
   const center = rows * 23;
   for (const [nodes, x, start, end] of [[incoming, 10, 330, 440], [outgoing, 860, 760, 860]]) {
-    nodes.forEach((node, index) => {
+    nodes.forEach(([source, target, , flagged], index) => {
+      const node = x === 10 ? source : target;
       const y = index * 46 + 25;
-      const line = svgElement('line', {x1:start, y1:x === 10 ? y : center, x2:end, y2:x === 10 ? center : y, 'marker-end':'url(#arrow)'});
+      const line = svgElement('line', {x1:start, y1:x === 10 ? y : center, x2:end, y2:x === 10 ? center : y, 'marker-end':'url(#arrow)', class:flagged ? 'flagged' : ''});
       diagram.append(line); drawNode(node, x, y);
     });
   }
@@ -99,7 +100,7 @@ function showDetails() {
     for (const edge of graph.edges.filter(edge => edge[index] === selected)) {
       const item = document.createElement('li');
       const button = document.createElement('button');
-      button.textContent = edge[1 - index];
+      button.textContent = [edge[3] && 'Flagged', edge[2], edge[1 - index]].filter(Boolean).join(' · ');
       button.onclick = () => select(edge[1 - index]);
       item.append(button); list.append(item);
     }

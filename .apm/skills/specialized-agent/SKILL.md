@@ -3,6 +3,14 @@ name: specialized-agent
 description: Route one bounded specialist task to a native endpoint, or use a CLI fallback only when no native delegation is available.
 ---
 
+<!-- agentcraft:dependency handoff agents/architect.md -->
+<!-- agentcraft:dependency handoff agents/builder.md -->
+<!-- agentcraft:dependency handoff agents/investigator.md -->
+<!-- agentcraft:dependency handoff agents/refactorer.md -->
+<!-- agentcraft:dependency handoff agents/reviser.md -->
+<!-- agentcraft:dependency handoff agents/specifier.md -->
+<!-- agentcraft:dependency load skills/delegate/SKILL.md -->
+
 ## Role contracts
 
 Select one role from this table. The executing agent loads its matching contract; the caller need not load it merely to route a task:

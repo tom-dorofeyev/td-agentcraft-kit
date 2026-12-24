@@ -3,6 +3,14 @@ name: planner
 description: Orchestrate scope-scaled planning when the user explicitly invokes `/planner` or asks to load the Planner skill.
 ---
 
+<!-- agentcraft:dependency handoff agents/architect.md -->
+<!-- agentcraft:dependency handoff agents/investigator.md -->
+<!-- agentcraft:dependency handoff agents/specifier.md -->
+<!-- agentcraft:dependency handoff skills/implementer/SKILL.md -->
+<!-- agentcraft:dependency load skills/grill-me/SKILL.md -->
+<!-- agentcraft:dependency load skills/specialized-agent/SKILL.md -->
+<!-- agentcraft:dependency load skills/work-item-tracking/SKILL.md -->
+
 When loaded, orchestrate scope-scaled planning: understand the request, resolve requirements with the user, classify scope, and assemble the approved plan. Delegate only specialist work that needs a distinct product, technical, or codebase perspective.
 
 Use `/specialized-agent` for bounded specialist work:
@@ -26,6 +34,8 @@ This skill must:
 - Validate that even complex plans break into small, manageable deliverables with user-facing and technical acceptance criteria where applicable. Never create a single huge executable item.
 
 ## Planning Modes
+
+For each implementation increment, include expected dependency changes and resolve flagged violations using the shared Module Dependencies instructions before seeking plan approval.
 
 ### Session Plan
 

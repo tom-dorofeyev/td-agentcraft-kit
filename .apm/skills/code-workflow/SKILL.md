@@ -3,6 +3,14 @@ name: code-workflow
 description: Run executable code changes through sequential Builder, two Reviser tasks, and Refactorer with all quality gates, with or without a formal plan.
 ---
 
+<!-- agentcraft:dependency handoff agents/builder.md -->
+<!-- agentcraft:dependency handoff agents/refactorer.md -->
+<!-- agentcraft:dependency handoff agents/reviser.md -->
+<!-- agentcraft:dependency load skills/preflight/SKILL.md -->
+<!-- agentcraft:dependency load skills/proof-of-work/SKILL.md -->
+<!-- agentcraft:dependency load skills/specialized-agent/SKILL.md -->
+<!-- agentcraft:dependency load skills/static-code-analysis/SKILL.md -->
+
 # Code Workflow
 
 Use this workflow for changes to executable code, tests, scripts, or runtime configuration unless the user explicitly asks to skip it for the current work. A clear user request is sufficient scope; use approved criteria or architecture when supplied. Do not start a planning or approval cycle solely to run this workflow.
@@ -10,6 +18,8 @@ Use this workflow for changes to executable code, tests, scripts, or runtime con
 Load `/proof-of-work` before editing. The caller owns this workflow. Use `/specialized-agent` for each specialist role, one at a time, and wait for its result before the next handoff. Keep each task bounded to the current change. If a required role is unavailable, report the broken workflow and do not claim completion.
 
 Every delegation in this workflow starts a fresh session, including each distinct Reviser review type. Never pass prior delegate task or session IDs, or use CLI resume, continue, or reuse commands or switches. Polling a live task for its result is allowed; starting another task in its session is not. If a fresh delegate cannot be created, report a blocker; do not reuse a session or bypass delegation locally.
+
+Before Builder starts, record expected module dependency changes and resolve flagged violations as required by the shared Module Dependencies instructions. Carry the approved edges into both reviews. At the final gate, run the project's full dependency check when available.
 
 If the analysis tools needed by `/static-code-analysis` are unavailable, run `/preflight` to establish them before the gate. A skipped or unavailable tool is not a passing gate.
 
