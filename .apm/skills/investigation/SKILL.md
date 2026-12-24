@@ -3,6 +3,9 @@ name: investigation
 description: Workflow for question-driven codebase investigation. Guides the caller to delegate the right specialist agents, gather evidence, and return a direct answer without defaulting to implementation.
 ---
 
+<!-- agentcraft:dependency handoff agents/investigator.md -->
+<!-- agentcraft:dependency load skills/specialized-agent/SKILL.md -->
+
 # Investigation Workflow
 
 Use this workflow when the user's primary intent is to **understand** rather than **change**: questions about how the codebase works, where behavior lives, why something happens, what changed, what is risky, what tests cover, or what likely caused a bug.

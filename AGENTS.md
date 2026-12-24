@@ -76,6 +76,21 @@ Formal plans use `.agent-craft-work/<plan-slug>/plan.md` for shared scope, decis
 
 Gate enforcement is strict. A task is not "done" until every applicable gate has passed and the evidence has been recorded. Build must succeed. Full test suite must pass. No exceptions.
 
+## Module Dependency Gate
+
+Run `python3 scripts/check-dependencies.py` locally after changing a module dependency and before opening a pull request. The command checks the full graph of declared dependencies, including files outside the current diff.
+
+Each agent and skill entry point declares its outbound dependencies on standalone lines after the frontmatter and before the first heading or paragraph. For example:
+
+```markdown
+<!-- agentcraft:dependency load skills/specialized-agent/SKILL.md -->
+<!-- agentcraft:dependency handoff agents/investigator.md -->
+```
+
+Paths are relative to `.apm/`. Use `load` to read another module and `handoff` to transfer responsibility. Public entry points are agent Markdown files under `.apm/agents/` and each skill's `SKILL.md`. Keep declarations in step with runtime references and handoffs, including those in the role contracts. The checker reads declarations. Meaning conveyed only in prose is subject to review.
+
+List prospective dependency changes in the implementation plan or task. Follow the approval process in [shared engineering instructions](.apm/instructions/engineering-workflow.instructions.md). `dependency-policy.json` contains the normal allowed edges and one-off approvals. Each approval contains the violated `rule`, exact `edge` as `[source, kind, target]`, `reason`, and an `approval` reference to the user's decision. The check validates the record's scope. Reviewers verify the decision against its source. Missing targets, Investigator delegation, private handoffs, and handoff cycles must be fixed. The cycle check follows handoffs, since loading a routing skill in a specialist is an expected relationship. Use `--json` to get the graph and findings or `--uml dependencies.html` to view them interactively. During review, compare changed instructions and role contracts with the declarations in their entry points.
+
 ## Writing for This Kit
 
 When contributing role contracts, skills, or instructions:

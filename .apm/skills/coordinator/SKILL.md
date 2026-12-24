@@ -3,6 +3,12 @@ name: coordinator
 description: Explicitly enter coordination-only mode for this session until the user asks to exit.
 ---
 
+<!-- agentcraft:dependency load skills/code-workflow/SKILL.md -->
+<!-- agentcraft:dependency load skills/implementer/SKILL.md -->
+<!-- agentcraft:dependency load skills/investigation/SKILL.md -->
+<!-- agentcraft:dependency load skills/planner/SKILL.md -->
+<!-- agentcraft:dependency load skills/specialized-agent/SKILL.md -->
+
 # Coordinator Mode
 
 When explicitly loaded, stay in coordination-only mode for subsequent requests in this session until the user asks to exit. Clarify requirements, load applicable instructions and workflow skills, choose bounded handoffs, and evaluate returned evidence. Reuse `/investigation`, `/planner`, `/implementer`, `/code-workflow`, and `/specialized-agent` as applicable; their sequencing, approvals, and gates remain authoritative.

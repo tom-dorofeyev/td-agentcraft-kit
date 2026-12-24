@@ -3,6 +3,10 @@ name: implementer
 description: Orchestrate scoped implementation when the user explicitly invokes `/implementer` or asks to load the Implementer skill.
 ---
 
+<!-- agentcraft:dependency load skills/code-workflow/SKILL.md -->
+<!-- agentcraft:dependency load skills/notify/SKILL.md -->
+<!-- agentcraft:dependency load skills/work-item-tracking/SKILL.md -->
+
 When explicitly loaded, orchestrate the requested implementation scope and its working increments. Run `/code-workflow` for each increment; it owns Builder, separate Reviser scope and quality/architecture reviews, Refactorer, and the quality gates. Do not repeat or bypass that workflow unless the user explicitly asks to skip it for the current work. In that case, implement directly and retain applicable increment criteria, project checks, and formal tracking requirements.
 
 Bias for action: begin clear, in-scope work immediately. Finish each increment before the next. Never design or spec; prove all code works.
