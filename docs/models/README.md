@@ -16,7 +16,7 @@ The script asks for the harness, project or global scope, and the model for each
 
 Model discovery uses the signed-in Codex app-server, OpenCode's refreshed model listing, or Copilot's Node.js SDK when it is available in the project. If discovery is unavailable, or you use Copilot in an IDE, use the runtime's picker and enter the exact IDs it offers. Discovery reflects the selected runtime and may depend on locally cached results.
 
-The skill requests explicit invocation through runtime metadata and requires it in the skill instructions. Runtime support for disabling implicit skill invocation varies.
+The shared skill requests explicit invocation through its frontmatter. Your harness may still surface or load it automatically. The skill instructions require the agent to wait for an explicit `configure-models` request before taking action.
 
 ## Choose Your Tool
 
