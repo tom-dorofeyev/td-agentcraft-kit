@@ -2,6 +2,22 @@
 
 The kit ships without model pins. Start with one capable coding model; assign different models only when quality, speed, or cost warrants it.
 
+## Interactive Setup After APM Install
+
+From the consuming project's root, explicitly invoke `configure-models` in your harness (for example, `$configure-models` in Codex). You can also run the deployed script directly with Bash and Python 3.11 or later:
+
+```sh
+bash .agents/skills/configure-models/scripts/configure-models.sh
+```
+
+For a global install, the usual script path is `~/.agents/skills/configure-models/scripts/configure-models.sh`.
+
+The script asks for the harness, project or global scope, and the model for each deployed kit agent. Press Enter to keep the existing setting. Review the preview before applying changes.
+
+Model discovery uses the signed-in Codex app-server, OpenCode's refreshed model listing, or Copilot's Node.js SDK when it is available in the project. If discovery is unavailable, or you use Copilot in an IDE, use the runtime's picker and enter the exact IDs it offers. Discovery reflects the selected runtime and may depend on locally cached results.
+
+The skill requests explicit invocation through runtime metadata and requires it in the skill instructions. Runtime support for disabling implicit skill invocation varies.
+
 ## Choose Your Tool
 
 - [OpenCode](opencode.md), including GitHub Copilot as its provider
