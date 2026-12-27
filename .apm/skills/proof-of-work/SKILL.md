@@ -11,7 +11,7 @@ Select concrete input and expected outcome examples from the requirement or cont
 
 ## Required Evidence
 
-- Add or update a test with expectations derived from requirements, examples, or contracts, not production logic. Check that it would fail for a plausible defect in the requested behavior.
+- Add or update a test that exercises the production code through the chosen interface and asserts observable outcomes. Derive expected results from requirements, examples, or contracts. Keep the logic under test out of assertions, helpers, and fakes. Check that the test would fail for a plausible defect in the requested behavior.
 - For consequential behavior, check test effectiveness with a targeted mutation or deliberate fault when practical. Confirm the relevant test fails, restore the code, and rerun it. Report the fault and result, or why the check was impractical; do not count unrelated setup failures as detection.
 - Run that focused test after the change. Run the project's build and full relevant test suite when available.
 - Report the exact commands and their pass/fail results with the completed change.
