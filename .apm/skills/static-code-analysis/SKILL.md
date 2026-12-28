@@ -24,7 +24,7 @@ Every code change must pass this gate before it is described as complete, workin
 
 ## Thresholds
 
-All quality thresholds live in this skill.
+The kit's quality thresholds live in this skill.
 
 - Cyclomatic complexity: max `10`
 - Changed-line duplication: max `10%`
@@ -65,7 +65,7 @@ The caller must compare findings against the current diff and only treat overlap
 
 - The script invokes `lizard`, `jscpd`, and the isolated JavaScript clean-code linter with its own thresholds and rules.
 - The script reports the default or requested JSON report directory plus the clean-code report location.
-- Default thresholds come from this skill.
+- Check project instructions, configuration, and CI for required analysis gates (such as SonarQube). Enforce the stricter threshold when the metric and scope match; otherwise verify both gates independently, each with its own scope. An unverified required gate is pending, not passing.
 - Reported findings must be scoped back to the current diff before they are treated as blocking.
 - If `lizard` or `jscpd` is not installed, the result is an environment prerequisite failure.
 
